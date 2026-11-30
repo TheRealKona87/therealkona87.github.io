@@ -44,6 +44,9 @@ window.SITE = {
     { name: "Hõrns",   role: "Feral · Balance",         tag: "PvP",       group: "pvp" },
   ],
 
+  // PvP ratings come from the WoW tracker hub's web app (Solo Shuffle current + season high).
+  pvpFeed: "https://script.google.com/macros/s/AKfycbwqXMIlBNvm2qwm2Z4OZ8MWIKvVvo3W4iAeCnAdRGR8VCrZ-nQfUS1Pb1sId9cUxZYR/exec?page=pvp",
+
   guild: {
     name: "Apotheosis",
     blurb: "Heroic raiding guild on Eldre'thalas. Roster, boss strats, loot rules and more on the guild site.",

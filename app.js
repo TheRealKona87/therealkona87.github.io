@@ -186,6 +186,12 @@
     const url = data?.profile_url || `https://raider.io/characters/${S.region}/${S.realm}/${encodeURIComponent(c.name)}`;
     const ilvl = data?.gear?.item_level_equipped;
     const score = data?.mythic_plus_scores_by_season?.[0]?.scores?.all;
+    const isPvp = c.group === "pvp";
+    const num = (v) => { const n = parseFloat(String(v ?? "").replace(/,/g, "")); return n > 0 ? Math.round(n).toLocaleString() : ""; };
+    const sh = isPvp ? (pvpMap[c.name] || []).find((b) => /shuffle/i.test(b.bracket)) : null;
+    const stat2 = isPvp
+      ? `<b>${num(sh?.rating) || "—"}</b><span>Shuffle${num(sh?.high) ? ` · high ${num(sh.high)}` : ""}</span>`
+      : `<b>${score ? Math.round(score).toLocaleString() : "—"}</b><span>M+ score</span>`;
     const img = data?.thumbnail_url ? `<img src="${esc(data.thumbnail_url)}" alt="" loading="lazy">` : `<div class="ph">${esc(c.name[0])}</div>`;
     return `<a class="char" style="--cc:${color}" href="${esc(url)}" target="_blank" rel="noopener">
       ${c.tag ? `<span class="char-tag">${esc(c.tag)}</span>` : ""}
@@ -195,7 +201,7 @@
       </div></div>
       <div class="char-stats">
         <div><b>${ilvl ? Math.round(ilvl) : "—"}</b><span>Item level</span></div>
-        <div><b>${score ? Math.round(score).toLocaleString() : "—"}</b><span>M+ score</span></div>
+        <div>${stat2}</div>
       </div>
       <div class="char-role">${esc(c.role || data?.active_spec_name || "")}</div>
     </a>`;
@@ -213,9 +219,19 @@
     }).join("");
   }
 
+  const pvpMap = {};
+  async function loadPvp(map) {
+    if (!S.pvpFeed) return;
+    try {
+      const j = await (await fetch(S.pvpFeed, { cache: "no-store" })).json();
+      (j.characters || []).forEach((c) => { if (c.pvp && c.brackets) pvpMap[c.name] = c.brackets; });
+      renderChars(map);
+    } catch {}
+  }
   async function loadChars() {
     const map = {};
     renderChars(map);
+    loadPvp(map);
     await Promise.all((S.characters || []).map(async (c) => {
       try {
         const u = `https://raider.io/api/v1/characters/profile?region=${S.region}&realm=${S.realm}&name=${encodeURIComponent(c.name)}&fields=gear,mythic_plus_scores_by_season:current`;
