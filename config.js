@@ -22,11 +22,13 @@ window.SITE = {
   ],
 
   // ---- Schedule (times are US Central) -------------------------
-  // day: 0=Sun 1=Mon ... 6=Sat. time: "19:30" (24h) or "" for "time TBA".
+  // day: 0=Sun 1=Mon ... 6=Sat. time: "19:30" (24h, Central) or "" for "time TBA".
+  // end: optional latest finish time (24h, Central); otherwise shows "until finished".
   timezone: "America/Chicago",
   schedule: [
-    { day: 3, time: "", title: "Mythic+ night", note: "Pushing keys with Rocinante" },
-    { day: 0, time: "", title: "Mythic+ night", note: "Pushing keys with SG-1" },
+    { day: 2, time: "19:00", end: "22:00", title: "Guild Raid", note: "Heroic raid night with Apotheosis" },
+    { day: 3, time: "19:00", title: "Mythic+ night", note: "Pushing keys with Rocinante" },
+    { day: 0, time: "07:00", title: "Mythic+ morning", note: "Pushing keys with SG-1" },
   ],
 
   // ---- WoW --------------------------------------------------------

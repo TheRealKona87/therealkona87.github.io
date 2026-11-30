@@ -121,7 +121,12 @@
       const [hh, mm] = (s.time || "").split(":").map(Number);
       const base = new Date(Date.UTC(t.y, t.m, t.d + ahead));
       const start = s.time ? zoned(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), hh, mm || 0) : null;
-      return { ...s, ahead, start };
+      let end = null;
+      if (s.time && s.end) {
+        const [eh, em] = s.end.split(":").map(Number);
+        end = zoned(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate() + (eh < hh ? 1 : 0), eh, em || 0);
+      }
+      return { ...s, ahead, start, end };
     }).sort((a, b) => a.ahead - b.ahead || (a.start && b.start ? a.start - b.start : 0));
   }
   const fmtTime = (d, zone) => d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", timeZone: zone });
@@ -144,6 +149,7 @@
           if (s.start) {
             when = `${fmtTime(s.start)} ${zoneAbbr(s.start)}`;
             if (localTz !== tz) when += `<small>${fmtTime(s.start, tz)} ${zoneAbbr(s.start, tz)}</small>`;
+            when += `<small>until finished${s.end ? ` · latest ${fmtTime(s.end)}` : ""}</small>`;
           }
           return `<li class="${s.ahead === 0 ? "today" : ""}">
             <span class="day">${s.ahead === 0 ? "Today" : DAYS[s.day]}</span>
