@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KonaEightySeven — Live on Twitch, YouTube &amp; Kick</title>
+  <meta name="description" content="KonaEightySeven streams World of Warcraft — Mythic+, Heroic raiding with Apotheosis, and PvP on Eldre'thalas.">
+  <meta property="og:title" content="KonaEightySeven">
+  <meta property="og:description" content="World of Warcraft streams — Mythic+, raiding and PvP.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 3l25 11v16c0 16-11 26-25 31C18 56 7 46 7 30V14z' fill='%23140f0a' stroke='%23e2b45a' stroke-width='4'/><text x='32' y='42' font-size='26' text-anchor='middle' fill='%23e2b45a' font-family='serif' font-weight='bold'>K</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="crest" aria-hidden="true">
+      <svg viewBox="0 0 64 64"><path d="M32 3l25 11v16c0 16-11 26-25 31C18 56 7 46 7 30V14z"/><text x="32" y="42">K</text></svg>
+    </div>
+    <h1 id="site-name">KonaEightySeven</h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="status" id="status">
+      <span class="dot"></span><span id="status-text">Checking stream status…</span>
+    </div>
+    <nav class="platforms" id="platform-links"></nav>
+  </header>
+
+  <main>
+    <section class="panel" id="watch">
+      <div class="panel-head">
+        <h2>Watch</h2>
+        <div class="tabs" id="player-tabs" role="tablist"></div>
+      </div>
+      <div class="player" id="player"></div>
+      <p class="hint" id="player-hint"></p>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel" id="schedule">
+        <div class="panel-head"><h2>Schedule</h2><span class="sub" id="tz-note"></span></div>
+        <ol class="sched" id="sched-list"></ol>
+      </section>
+
+      <section class="panel" id="community">
+        <div class="panel-head"><h2>Join the Raid</h2></div>
+        <div class="socials" id="socials"></div>
+        <a class="guild" id="guild" target="_blank" rel="noopener">
+          <div class="guild-crest" aria-hidden="true">A</div>
+          <div>
+            <div class="guild-name" id="guild-name"></div>
+            <div class="guild-blurb" id="guild-blurb"></div>
+            <div class="guild-go">Visit the guild site →</div>
+          </div>
+        </a>
+      </section>
+    </div>
+
+    <section class="panel" id="characters">
+      <div class="panel-head"><h2>The Roster</h2><span class="sub" id="realm-note"></span></div>
+      <div class="chars" id="char-list"></div>
+      <p class="hint">Live gear and Mythic+ data from <a href="https://raider.io" target="_blank" rel="noopener">Raider.IO</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footer-name">KonaEightySeven</span> · Not affiliated with Blizzard Entertainment.
+  </footer>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
