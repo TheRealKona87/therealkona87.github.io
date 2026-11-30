@@ -44,6 +44,6 @@ window.SITE = {
   guild: {
     name: "Apotheosis",
     blurb: "Heroic raiding guild on Eldre'thalas. Roster, boss strats, loot rules and more on the guild site.",
-    url: "https://apotheosis-eldrethalas.github.io/Guild/",
+    url: "https://apotheosis-eldrethalas.github.io/",
   },
 };
