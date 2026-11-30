@@ -33,12 +33,13 @@ window.SITE = {
   region: "us",
   realm: "eldrethalas",
   realmName: "Eldre'thalas",
+  // group: "pve" (Player vs Environment) or "pvp" (Player vs Player)
   characters: [
-    { name: "Kona",    role: "Guardian · Feral",        tag: "Main" },
-    { name: "Diablõ",  role: "Vengeance · Havoc",       tag: "Main" },
-    { name: "Cõrpses", role: "Blood · Frost · Unholy",  tag: "Raid tank" },
-    { name: "Bõnes",   role: "Unholy",                  tag: "PvP" },
-    { name: "Hõrns",   role: "Feral · Balance",         tag: "PvP" },
+    { name: "Kona",    role: "Guardian · Feral",        tag: "Main",      group: "pve" },
+    { name: "Diablõ",  role: "Vengeance · Havoc",       tag: "Main",      group: "pve" },
+    { name: "Cõrpses", role: "Blood · Frost · Unholy",  tag: "Raid tank", group: "pve" },
+    { name: "Bõnes",   role: "Unholy",                  tag: "PvP",       group: "pvp" },
+    { name: "Hõrns",   role: "Feral · Balance",         tag: "PvP",       group: "pvp" },
   ],
 
   guild: {

@@ -194,7 +194,18 @@
       <div class="char-role">${esc(c.role || data?.active_spec_name || "")}</div>
     </a>`;
   }
-  function renderChars(map) { $("char-list").innerHTML = (S.characters || []).map((c) => charCard(c, map[c.name])).join(""); }
+  const GROUPS = [
+    { key: "pve", title: "Player vs Environment" },
+    { key: "pvp", title: "Player vs Player" },
+  ];
+  function renderChars(map) {
+    const chars = S.characters || [];
+    $("char-list").innerHTML = GROUPS.map((g) => {
+      const list = chars.filter((c) => (c.group || "pve") === g.key);
+      if (!list.length) return "";
+      return `<div class="char-group"><h3>${g.title}</h3><div class="chars">${list.map((c) => charCard(c, map[c.name])).join("")}</div></div>`;
+    }).join("");
+  }
 
   async function loadChars() {
     const map = {};
