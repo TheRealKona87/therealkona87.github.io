@@ -4,9 +4,11 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const ICONS = {
-    twitch: '<svg viewBox="0 0 24 24"><path d="M4.3 3 3 6.4v13.1h4.5V22h2.5l2.4-2.5h3.7l4.9-4.9V3H4.3zm14.9 10.8-2.8 2.8h-4.5L9.5 19v-2.4H5.8V4.8h13.4v9zM16.4 8v4.9h-1.7V8h1.7zm-4.5 0v4.9h-1.7V8h1.7z"/></svg>',
-    youtube: '<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>',
-    kick: '<svg viewBox="0 0 24 24"><path d="M3 3h6v4h2V5h2V3h8v6h-2v2h-2v2h2v2h2v6h-8v-2h-2v-2H9v4H3z"/></svg>',
+    // Platform brand marks: single-colour, each filling the same 24x24 box
+    twitch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+    kick: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>',
     discord: '<svg viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.8zM8.3 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>',
     link: '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 18.4a3.5 3.5 0 0 1-2.5-6l2.1-2.1 1.4 1.4-2.1 2.1a1.5 1.5 0 0 0 2.1 2.1l2.1-2.1 1.4 1.4-2.1 2.1a3.5 3.5 0 0 1-2.4 1.1zm7.4-4.7-1.4-1.4 2.1-2.1a1.5 1.5 0 0 0-2.1-2.1l-2.1 2.1L11 8.8l2.1-2.1a3.5 3.5 0 0 1 5 5z"/></svg>',
   };
@@ -30,6 +32,13 @@
       url: () => `https://kick.com/${S.kick.channel}`,
       embed: () => `https://player.kick.com/${encodeURIComponent(S.kick.channel)}?muted=true&autoplay=false`,
     },
+    x: {
+      label: "X", color: "var(--x)",
+      ok: () => !!S.x?.handle,
+      url: () => `https://x.com/${S.x.handle}`,
+      linkOnly: true, // X has no live embed, so the player area shows a "Watch on X" card
+      embed: () => null,
+    },
   };
   const active = Object.keys(PLATFORMS).filter((k) => PLATFORMS[k].ok());
 
@@ -49,13 +58,16 @@
     const p = PLATFORMS[key];
     document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.k === key));
     const src = p.embed();
+    const note = p.linkOnly ? `${p.label} streams play on Kona's profile, not here.` : `The ${p.label} player shows here when Kona is live.`;
+    // Replacing the contents removes the previous iframe, which stops its playback
     $("player").innerHTML = src
       ? `<iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="${esc(p.label)} player"></iframe>`
-      : `<div class="empty"><div>The ${esc(p.label)} player shows here when Kona is live.<br><br>${btn(p.url(), "Open " + p.label, key, p.color)}</div></div>`;
+      : `<div class="empty"><div>${esc(note)}<br><br>${btn(p.url(), (p.linkOnly ? "Watch on " : "Open ") + p.label, key, p.color)}</div></div>`;
+    $("player-hint").hidden = !!p.linkOnly;
     $("player-hint").innerHTML = `Not loading? <a href="${esc(p.url())}" target="_blank" rel="noopener">Watch on ${esc(p.label)}</a>.`;
   }
   $("player-tabs").innerHTML = active
-    .map((k) => `<button class="tab" role="tab" data-k="${k}" style="--c:${PLATFORMS[k].color}">${PLATFORMS[k].label}</button>`)
+    .map((k) => `<button class="tab" role="tab" data-k="${k}" style="--c:${PLATFORMS[k].color}">${ICONS[k]}${PLATFORMS[k].label}</button>`)
     .join("");
   $("player-tabs").addEventListener("click", (e) => { const t = e.target.closest(".tab"); if (t) showPlayer(t.dataset.k); });
   let firstPlayer = active.includes(S.defaultPlayer) ? S.defaultPlayer : active[0];

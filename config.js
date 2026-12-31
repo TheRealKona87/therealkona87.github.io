@@ -11,14 +11,16 @@ window.SITE = {
   twitch:  { channel: "TheRealKona87" },               // twitch.tv/<channel>
   youtube: { handle: "TheRealKona87", channelId: "" }, // youtube.com/@<handle>; channelId (UC...) enables the live embed
   kick:    { channel: "TheRealKona87" },               // kick.com/<channel>
+  x:       { handle: "TheRealKona87" },                // x.com/<handle>; X can't be embedded, so its tab shows a "Watch on X" card
 
-  // Which player shows first on the page: "twitch" | "youtube" | "kick"
+  // Which player shows first on the page: "twitch" | "youtube" | "kick" | "x"
   defaultPlayer: "twitch",
 
   // ---- Socials --------------------------------------------------
   discord: "",   // full invite link, e.g. "https://discord.gg/xxxx"
   extraLinks: [
-    // { label: "X / Twitter", url: "https://x.com/..." },
+    // Channels above (including X) are added automatically; put only other links here.
+    // { label: "Instagram", url: "https://www.instagram.com/..." },
   ],
 
   // ---- Schedule (times are US Central) -------------------------
